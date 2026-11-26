@@ -1,0 +1,58 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,560;0,9..144,640;1,9..144,560&family=Outfit:wght@360;480;560&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #061018;
+  --color-surface: #132033;
+  --color-fg: #e7eef6;
+  --color-muted: #8ea0b5;
+  --color-primary: #f2b544;
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", "Iowan Old Style", Palatino, serif;
+  --radius-panel: 1.25rem;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .scrim-top {
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--color-bg) 82%, transparent) 0%,
+      transparent 100%
+    );
+  }
+
+  .vignette {
+    background: radial-gradient(
+      ellipse at center,
+      transparent 42%,
+      color-mix(in oklab, var(--color-bg) 88%, transparent) 100%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-safe {
+    transition: none !important;
+  }
+}
